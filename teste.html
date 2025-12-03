@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificados | Meu Portfólio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 0 30px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Botão do portfólio */
+        .portfolio-btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .portfolio-btn:hover {
+            background: #2563eb;
+        }
+
+        /* Grid de certificados */
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .cert-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .cert-card h3 {
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .cert-card .institution {
+            color: #3b82f6;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .cert-card .date {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .cert-card .description {
+            color: #475569;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .cert-card .hours {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Categorias */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 30px 0 40px;
+        }
+
+        .category-tag {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Contador */
+        .counter {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .counter span {
+            font-weight: 700;
+            color: #3b82f6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 40px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .certificates-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .cert-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Minhas Certificações</h1>
+            <p class="subtitle">Conquistadas ao longo do tempo, sempre em atualização contínua.</p>
+            <a href="https://seuportfolio.com" class="portfolio-btn" target="_blank">Voltar ao Portfólio</a>
+        </header>
+
+        <!-- Contador -->
+        <div class="counter">
+            Total: <span id="certCount">6</span> certificados
+        </div>
+
+        <!-- Categorias -->
+        <div class="categories">
+            <div class="category-tag">Tecnologia</div>
+            <div class="category-tag">Idiomas</div>
+            <div class="category-tag">Design</div>
+            <div class="category-tag">Gestão</div>
+            <div class="category-tag">Outros</div>
+        </div>
+
+        <!-- Grid de Certificados -->
+        <div class="certificates-grid" id="certificatesGrid">
+            <!-- Certificados carregados via JavaScript -->
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Esta página é atualizada regularmente com novas conquistas.</p>
+            <div class="footer-links">
+                <a href="https://seuportfolio.com" target="_blank">Portfólio Principal</a>
+                <a href="https://github.com/seuusuario" target="_blank">GitHub</a>
+                <a href="https://linkedin.com/in/seuusuario" target="_blank">LinkedIn</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Dados dos certificados
+        const certificates = [
+            {
+                id: 1,
+                title: "Desenvolvimento Web Full Stack",
+                institution: "Digital Innovation One",
+                date: "Março 2023",
+                hours: "120 horas",
+                category: "Tecnologia",
+                description: "Certificação em desenvolvimento web full stack, abordando HTML, CSS, JavaScript, React, Node.js e bancos de dados."
+            },
+            {
+                id: 2,
+                title: "Inglês Avançado",
+                institution: "Cultura Inglesa",
+                date: "Dezembro 2022",
+                hours: "200 horas",
+                category: "Idiomas",
+                description: "Certificação de proficiência em inglês, nível C1 conforme o Quadro Europeu Comum de Referência para Línguas."
+            },
+            {
+                id: 3,
+                title: "UX/UI Design",
+                institution: "Coursera",
+                date: "Janeiro 2023",
+                hours: "80 horas",
+                category: "Design",
+                description: "Curso especializado em design de experiência do usuário e interface, com foco em usabilidade e acessibilidade."
+            },
+            {
+                id: 4,
+                title: "Gestão de Projetos Ágeis",
+                institution: "Fundação Bradesco",
+                date: "Abril 2023",
+                hours: "60 horas",
+                category: "Gestão",
+                description: "Certificação em metodologias ágeis com foco em Scrum, Kanban e gestão eficiente de equipes e projetos."
+            },
+            {
+                id: 5,
+                title: "Python para Data Science",
+                institution: "Alura",
+                date: "Fevereiro 2023",
+                hours: "90 horas",
+                category: "Tecnologia",
+                description: "Curso focado em Python para análise de dados, machine learning e visualização com bibliotecas como Pandas e Matplotlib."
+            },
+            {
+                id: 6,
+                title: "Espanhol Intermediário",
+                institution: "Instituto Cervantes",
+                date: "Novembro 2022",
+                hours: "150 horas",
+                category: "Idiomas",
+                description: "Certificação de espanhol nível B1, com foco em comunicação oral e escrita para contextos profissionais."
+            }
+        ];
+
+        // Elementos DOM
+        const certificatesGrid = document.getElementById('certificatesGrid');
+        const certCount = document.getElementById('certCount');
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCertificates();
+            certCount.textContent = certificates.length;
+        });
+
+        // Renderizar certificados
+        function renderCertificates() {
+            certificatesGrid.innerHTML = '';
+            
+            certificates.forEach(cert => {
+                const card = document.createElement('div');
+                card.className = 'cert-card';
+                
+                card.innerHTML = `
+                    <h3>${cert.title}</h3>
+                    <span class="institution">${cert.institution}</span>
+                    <div class="date">${cert.date}</div>
+                    <p class="description">${cert.description}</p>
+                    <span class="hours">${cert.hours}</span>
+                    <div style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">${cert.category}</div>
+                `;
+                
+                certificatesGrid.appendChild(card);
+            });
+        }
+
+        // Link do portfólio (altere para o seu)
+        document.querySelector('.portfolio-btn').href = 'https://seuportfolio.com';
+        document.querySelector('footer .footer-links a').href = 'https://seuportfolio.com';
+    </script>
+</body>
+</html>
